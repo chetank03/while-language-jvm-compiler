@@ -1,5 +1,5 @@
 The provided code treats the variable 'i' in the inner loop as distinct from the variable 'i' in the outer loop, a decision influenced by Python's scoping behavior. 
-The program prints each 'i' from 1 to 10 twice—once for each iteration of the inner and outer loops. 
+As a result, the code prints numbers from 1 to 10 a total of 10 times (each 'i' in the outer loop executes the inner loop 10 times, resulting in 100 print statements overall).
 This behavior aligns with the intention of treating each 'i' independently within its respective loop.
 
 output: 
