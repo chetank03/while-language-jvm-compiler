@@ -1,0 +1,10 @@
+write "factorial  : ";
+read n;
+minus1 := 1;
+while n > 0 do {
+    minus1 := minus1 * n;
+    n := n - 1
+};
+write "Result: ";
+write minus1;
+write "\n"
