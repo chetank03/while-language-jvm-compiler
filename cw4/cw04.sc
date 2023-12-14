@@ -736,9 +736,9 @@ def compile_bexp(b: BExp, env: Env, jmp: String): String = b match {
     compile_aexp(a1, env) ++ compile_aexp(a2, env) ++ i"if_icmpgt $jmp"
   case Bop(">=", a1, a2) =>
     compile_aexp(a1, env) ++ compile_aexp(a2, env) ++ i"if_icmplt $jmp"
-  case Lop("&&", b1, b2) =>
+  case Lop("And", b1, b2) =>
     compile_bexp(b1, env, jmp) ++ compile_bexp(b2, env, jmp)
-  case Lop("||", b1, b2) =>
+  case Lop("Or", b1, b2) =>
     val check_next = Fresh("l_or")
     val end_T = Fresh("l_or_end")
     compile_bexp(b1, env, check_next) ++ i"goto $end_T" ++ i"$check_next:" ++ compile_bexp(b2, env, jmp) ++ i"$end_T"
@@ -833,15 +833,15 @@ def run(bl: Block, class_name: String) = {
     ()
 }
 
-
 // eval_file("break.while")
 
 
-// val file = os.read(os.pwd / "break.while")
+// val file = os.read(os.pwd / "primes.while")
 // val tokens = tokenise(file)
 // val blocks = Stmts.parse_all(tokens)
 
+
 //  @main
 //  def test() = 
-//    run(blocks.head, "break")
+//    run(blocks.head, "primes")
    
