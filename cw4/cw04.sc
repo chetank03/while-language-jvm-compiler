@@ -702,6 +702,8 @@ def compile_op(op: String) = op match {
   case "+" => i"iadd"
   case "-" => i"isub"
   case "*" => i"imul"
+  case "/" => i"idiv"
+  case "%" => i"irem"
 }
 
 
