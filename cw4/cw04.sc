@@ -779,14 +779,12 @@ def compile_stmt(s: Stmt, env: Env, break_end: String): (String, Env) = s match 
   case While(b, bl) => {
     val loop_begin = Fresh("Loop_begin")
     val loop_end = Fresh("Loop_end")
-    val break_end = Fresh("Break_end")
-    val (instrs1, env1) = compile_block(bl, env, break_end)
+    val (instrs1, env1) = compile_block(bl, env, loop_end)
     (l"$loop_begin" ++
       compile_bexp(b, env, loop_end) ++
       instrs1 ++
       i"goto $loop_begin" ++
-      l"$loop_end" ++
-      l"$break_end", env1)
+      l"$loop_end", env1)
   }
   case For(x, a1, a2, bl) => { 
     val loop_begin = Fresh("Loop_begin")
@@ -834,6 +832,9 @@ def run(bl: Block, class_name: String) = {
     os.proc("java", s"$class_name/$class_name").call(stdout = os.Inherit, stdin = os.Inherit)
     ()
 }
+
+
+// eval_file("break.while")
 
 
 // val file = os.read(os.pwd / "break.while")
